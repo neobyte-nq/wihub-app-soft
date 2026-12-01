@@ -1,0 +1,38 @@
+[
+ {
+  "id": 1,
+  "titlu": "Around the World in Eighty Days",
+  "autor": "Jules Verne",
+  "format": "epub",
+  "fisier": "carti/1.epub",
+  "coperta": "carti/1.jpg",
+  "limba": "eng"
+ },
+ {
+  "id": 2,
+  "titlu": "Pride and Prejudice",
+  "autor": "Jane Austen",
+  "format": "epub",
+  "fisier": "carti/2.epub",
+  "coperta": "carti/2.jpg",
+  "limba": "eng"
+ },
+ {
+  "id": 3,
+  "titlu": "The Adventures of Sherlock Holmes",
+  "autor": "Arthur Conan Doyle",
+  "format": "epub",
+  "fisier": "carti/3.epub",
+  "coperta": "carti/3.jpg",
+  "limba": "eng"
+ },
+ {
+  "id": 4,
+  "titlu": "The Time Machine",
+  "autor": "H. G. Wells",
+  "format": "pdf",
+  "fisier": "carti/4.pdf",
+  "coperta": "carti/4.jpg",
+  "limba": "eng"
+ }
+]

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiHub · Lecture PDF</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="cititor">
+<header class="bara">
+  <a id="inapoi" href="index.html">← Bibliothèque</a>
+  <h1 id="titlu">…</h1>
+  <div class="nav"><button id="voce" hidden>🔊 Écouter</button></div>
+</header>
+<div id="zona"></div>
+<script type="module">
+// Cititorul PDF = vizualizatorul pdf.js (local, lib/pdfjs). Parametri: ?id=<carte>[&loc=<pagina>&q=<cuvânt>]
+import { Cititor, butonVoce, limbaVoce } from './voce.js'
+window.wihub = {}
+const p = new URLSearchParams(location.search)
+const id = Number(p.get('id')), loc = p.get('loc'), q = p.get('q')
+fetch('carti/catalog.json').then(r => r.json()).then(carti => {
+  const c = carti.find(x => x.id === id)
+  if (!c) { document.getElementById('titlu').textContent = 'Livre introuvable'; return }
+  document.getElementById('titlu').textContent = `${c.titlu} — ${c.autor}`
+  document.title = 'WiHub · ' + c.titlu
+  if (q) document.getElementById('inapoi').href = 'index.html?q=' + encodeURIComponent(p.get('cautare') || q)
+  const hash = new URLSearchParams()
+  if (loc) hash.set('page', loc)
+  if (q) hash.set('search', q)
+  const f = document.createElement('iframe')
+  f.title = c.titlu
+  f.src = 'lib/pdfjs/web/viewer.html?file=' + encodeURIComponent('../../../' + c.fisier) + (hash.size ? '#' + hash : '')
+  document.getElementById('zona').append(f)
+
+  // citire cu voce: textul paginii curente din pdf.js, apoi pagina următoare
+  const app = () => f.contentWindow.PDFViewerApplication
+  const cititor = new Cititor(limbaVoce(c.limba), {
+    textPagina: async () => {
+      const a = app(); if (!a || !a.pdfDocument) return ''
+      const pg = await a.pdfDocument.getPage(a.page)
+      return (await pg.getTextContent()).items.map(i => i.str + (i.hasEOL ? ' ' : '')).join('')
+    },
+    urmatoarea: async () => {
+      const a = app(); if (!a || a.page >= a.pagesCount) return false
+      a.page = a.page + 1; return true
+    },
+  })
+  butonVoce(cititor)
+  window.wihub.cititor = cititor
+})
+</script>
+</body>
+</html>

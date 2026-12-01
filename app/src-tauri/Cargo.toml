@@ -1,0 +1,16 @@
+[package]
+name = "wihub-biblioteca"
+version = "0.1.0"
+edition = "2021"
+description = "WiHub · cititor e-book (EPUB/PDF) cu căutare locală Meilisearch"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["json"] }
+
+[profile.release]
+strip = true

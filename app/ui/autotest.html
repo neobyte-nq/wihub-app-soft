@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>WiHub · autotest</title><link rel="stylesheet" href="stil.css">
+<style>iframe { width: 900px; height: 600px; border: 1px solid #999; display: block; }</style></head>
+<body>
+<main><h2>Autotest (testul de acceptare, în fereastra aplicației)</h2><pre id="jurnal"></pre><div id="loc"></div></main>
+<script>
+// Pornit de aplicație când WIHUB_AUTOTEST=<fișier>. Încarcă fiecare carte într-un cadru, verifică textul afișat,
+// face căutările (corect / greșit) prin comanda Rust „cauta”, apoi trimite rezultatul la aplicație, care îl scrie și se închide.
+'use strict'
+const rez = {}, log = t => { document.getElementById('jurnal').textContent += t + '\n' }
+const pauza = ms => new Promise(r => setTimeout(r, ms))
+async function asteapta(f, s = 30) {
+  for (let i = 0; i < s * 4; i++) { try { const v = f(); if (v) return v } catch (e) {} await pauza(250) }
+  return null
+}
+function cadru(src) {
+  const loc = document.getElementById('loc'); loc.innerHTML = ''
+  const f = document.createElement('iframe'); f.src = src; loc.append(f); return f
+}
+function ok(nume, bun, det) { rez[nume] = { ok: !!bun, ...det }; log((bun ? 'OK   ' : 'GREȘ ') + nume + ' ' + JSON.stringify(det).slice(0, 200)) }
+
+async function main() {
+  const carti = await (await fetch('carti/catalog.json')).json()
+  ok('biblioteca', carti.length === 4, { carti: carti.map(c => c.titlu + ' [' + c.format + ']') })
+  for (const c of carti) {
+    if (c.format === 'epub') {
+      const f = cadru('citeste-epub.html?id=' + c.id)
+      await asteapta(() => f.contentWindow.wihub && (f.contentWindow.wihub.gata || f.contentWindow.wihub.eroare))
+      await pauza(1500); f.contentWindow.document.getElementById('dreapta').click(); await pauza(1500)
+      const w = f.contentWindow.wihub
+      const t = w.view ? w.view.renderer.getContents().map(x => x.doc.body.textContent).join(' ').trim() : ''
+      ok('epub-' + c.id, w.gata && t.length > 100, { titlu: c.titlu, capitole: w.capitole, caractere: t.length, eroare: w.eroare })
+    } else {
+      const f = cadru('citeste-pdf.html?id=' + c.id + '&loc=3')
+      const d = () => f.contentWindow.document.querySelector('iframe')?.contentWindow
+      await asteapta(() => (d()?.PDFViewerApplication?.pagesCount || 0) > 0)
+      await asteapta(() => d().document.querySelector('.textLayer span'))
+      await pauza(1000)
+      const t = [...d().document.querySelectorAll('.textLayer')].map(x => x.textContent).join(' ').trim()
+      ok('pdf-' + c.id, t.length > 50, { titlu: c.titlu, pagini: d().PDFViewerApplication.pagesCount, caractere: t.length })
+    }
+  }
+  // citire cu voce (Piper prin comanda Rust „voce”), fără sunet în boxe, de 4 ori mai repede
+  for (const [nume, src] of [['voce-epub', 'citeste-epub.html?id=1&loc=2'], ['voce-pdf', 'citeste-pdf.html?id=4&loc=3']]) {
+    const f = cadru(src), w = () => f.contentWindow
+    if (nume === 'voce-epub') await asteapta(() => w().wihub && w().wihub.gata)
+    else {
+      const d = () => w().document.querySelector('iframe')?.contentWindow
+      await asteapta(() => (d()?.PDFViewerApplication?.pagesCount || 0) > 0 && d().document.querySelector('.textLayer span'))
+    }
+    await pauza(1500)
+    w().wihub.test = true; w().document.getElementById('voce').click()
+    await asteapta(() => w().wihub.voce && (w().wihub.voce.bucati >= 2 || w().wihub.voce.eroare), 90)
+    const v = { ...w().wihub.voce }, buton = w().document.getElementById('voce').dataset.stare
+    w().document.getElementById('voce').click(); await pauza(500)
+    const oprit = w().document.getElementById('voce').dataset.stare
+    ok(nume, v.bucati >= 2 && !v.eroare && buton === 'citesc' && oprit === 'oprit',
+       { propozitii_citite: v.bucati, ultima: (v.ultima || '').slice(0, 60), eroare: v.eroare, oprit })
+  }
+  for (const [q, carte] of [['Phileas', 1], ['Phileaz', 1], ['Morlocks', 4], ['Morlok', 4]]) {
+    try {
+      const r = await window.__TAURI__.core.invoke('cauta', { q })
+      const h = r.hits[0]
+      ok('cauta-' + q, h && h.carte === carte && /<em>/.test(h._formatted.text),
+         { rezultate: r.estimatedTotalHits, primul: h && (h.titlu + ' · ' + h._formatted.text.slice(0, 80)) })
+    } catch (e) { ok('cauta-' + q, false, { eroare: String(e) }) }
+  }
+}
+main().catch(e => { rez.eroare = { ok: false, eroare: String(e) }; log('EROARE ' + e) })
+  .finally(() => window.__TAURI__.core.invoke('scrie_test', { text: JSON.stringify(rez, null, 1) }))
+</script>
+</body>
+</html>

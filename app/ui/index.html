@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiHub · Bibliothèque</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="bara">
+  <h1>📚 Bibliothèque</h1>
+  <form id="f-cauta" class="cauta" role="search">
+    <input id="q" type="search" placeholder="Chercher dans les livres (ex. Phileas, Morlocks…)" autocomplete="off" aria-label="Chercher">
+    <button type="submit">Chercher</button>
+  </form>
+</header>
+
+<main>
+  <section id="rezultate" hidden>
+    <h2 id="rez-titlu">Résultats</h2>
+    <ol id="rez-lista" class="rez"></ol>
+    <button id="rez-inchide" class="link">← Retour à la bibliothèque</button>
+  </section>
+
+  <section id="raft">
+    <h2>Mes livres</h2>
+    <ul id="carti" class="carti"></ul>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

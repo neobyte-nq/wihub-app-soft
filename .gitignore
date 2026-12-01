@@ -1,0 +1,10 @@
+node_modules/
+target/
+__pycache__/
+terti/
+date/
+stare/
+dumps/
+carti-descarcate/
+sudo-aurel/
+_to_delete/

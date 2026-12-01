@@ -1,0 +1,123 @@
+{
+ "biblioteca": {
+  "ok": true,
+  "carti": [
+   "Around the World in Eighty Days · Jules VerneEPUB",
+   "Pride and Prejudice · Jane AustenEPUB",
+   "The Adventures of Sherlock Holmes · Arthur Conan DoyleEPUB",
+   "The Time Machine · H. G. WellsPDF"
+  ]
+ },
+ "epub-1": {
+  "ok": true,
+  "titlu": "Around the World in Eighty Days — Jules Verne",
+  "capitole": 41,
+  "eroare": null,
+  "caractere_vizibile": 1229,
+  "inceput": "Imprint This ebook is the product of many hours of hard work by volunteers for S"
+ },
+ "epub-2": {
+  "ok": true,
+  "titlu": "Pride and Prejudice — Jane Austen",
+  "capitole": 65,
+  "eroare": null,
+  "caractere_vizibile": 1239,
+  "inceput": "Imprint This ebook is the product of many hours of hard work by volunteers for S"
+ },
+ "epub-3": {
+  "ok": true,
+  "titlu": "The Adventures of Sherlock Holmes — Arthur Conan Doyle",
+  "capitole": 16,
+  "eroare": null,
+  "caractere_vizibile": 1229,
+  "inceput": "Imprint This ebook is the product of many hours of hard work by volunteers for S"
+ },
+ "pdf-4": {
+  "ok": true,
+  "pagini": 102,
+  "canvas": 3,
+  "inceput": "This ebook is the product of many hours of hard work byvolunteers for Standard E"
+ },
+ "cauta-Phileas": {
+  "ok": true,
+  "rezultate": "197 passage(s) pour « Phileas »",
+  "primul": {
+   "carte": 1,
+   "text": "Around the World in Eighty Days · Jules Verne · chapitre 2\n\nPhileas Fogg was a member of the Reform, and that was all. The way in which he got admission to this",
+   "em": "Phileas",
+   "href": "citeste-epub.html?id=1&loc=2&q=Phileas&cautare=Phileas"
+  },
+  "in_cititor": {
+   "gasit": {
+    "pre": "In which ",
+    "match": "Phileas",
+    "post": " Fogg and Passepartout accept each other, the one …"
+   },
+   "fractie": 0.014842263350461021
+  }
+ },
+ "cauta-Phileaz": {
+  "ok": true,
+  "rezultate": "197 passage(s) pour « Phileaz »",
+  "primul": {
+   "carte": 1,
+   "text": "Around the World in Eighty Days · Jules Verne · chapitre 2\n\nPhileas Fogg was a member of the Reform, and that was all. The way in which he got admission to this",
+   "em": "Phileas",
+   "href": "citeste-epub.html?id=1&loc=2&q=Phileas&cautare=Phileaz"
+  },
+  "in_cititor": {
+   "gasit": {
+    "pre": "In which ",
+    "match": "Phileas",
+    "post": " Fogg and Passepartout accept each other, the one …"
+   },
+   "fractie": 0.014842263350461021
+  }
+ },
+ "cauta-Morlocks": {
+  "ok": true,
+  "rezultate": "38 passage(s) pour « Morlocks »",
+  "primul": {
+   "carte": 4,
+   "text": "The Time Machine · H. G. Wells · page 78\n\nfollowed in the Morlocks’ path. It was a close race. Once the flames crept forward so swiftly on my right as I ran tha",
+   "em": "Morlocks",
+   "href": "citeste-pdf.html?id=4&loc=78&q=Morlocks&cautare=Morlocks"
+  },
+  "in_cititor": {
+   "pagina": 78,
+   "evidentiat": "Morlocks"
+  }
+ },
+ "cauta-Morlok": {
+  "ok": true,
+  "rezultate": "38 passage(s) pour « Morlok »",
+  "primul": {
+   "carte": 4,
+   "text": "The Time Machine · H. G. Wells · page 78\n\nfollowed in the Morlocks’ path. It was a close race. Once the flames crept forward so swiftly on my right as I ran tha",
+   "em": "Morloc",
+   "href": "citeste-pdf.html?id=4&loc=78&q=Morlocks&cautare=Morlok"
+  },
+  "in_cititor": {
+   "pagina": 78,
+   "evidentiat": "Morlocks"
+  }
+ },
+ "voce-epub": {
+  "ok": true,
+  "propozitii_citite": 2,
+  "ultima": "He was one of the most noticeable members of the Reform Club, though h",
+  "eroare": null,
+  "oprit": "oprit",
+  "pagina_inainte": 0.014842263350461021,
+  "pagina_dupa": 0.022291247944454595
+ },
+ "voce-pdf": {
+  "ok": true,
+  "propozitii_citite": 2,
+  "ultima": "The source text and artwork in this ebook are believed to be in the Un",
+  "eroare": null,
+  "oprit": "oprit",
+  "pagina_inainte": 3,
+  "pagina_dupa": 4
+ }
+}
